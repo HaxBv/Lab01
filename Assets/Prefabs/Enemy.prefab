@@ -128,3 +128,4 @@ MonoBehaviour:
   Range: 3
   spawner: {fileID: 0}
   Player: {fileID: 0}
+  speed: 2

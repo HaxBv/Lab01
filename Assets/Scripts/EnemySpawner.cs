@@ -51,7 +51,7 @@ public class EnemySpawner : MonoBehaviour
     public void SpawnEnemy()
     {
 
-        GameObject obj = Instantiate(EnemyReference, transform);
+        GameObject obj = Instantiate(EnemyReference);
 
 
         Vector3 origin = transform.position;
@@ -85,6 +85,7 @@ public class EnemySpawner : MonoBehaviour
             PlayerDetected = false;
             Debug.Log("Player Exit");
         }
+        
     }
     private void OnDrawGizmos()
     {

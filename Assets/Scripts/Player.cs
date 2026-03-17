@@ -1,16 +1,62 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+    public InputSystem_Actions inputs;
+
+    public Vector3 moveInput;
+    public float moveSpeed;
+
+    public Rigidbody rb;
+
+ 
+    private void Awake()
     {
-        
+        rb = GetComponent<Rigidbody>();
+
+        inputs = new InputSystem_Actions();
+
+    }
+    private void OnEnable()
+    {
+        inputs.Enable();
+        inputs.Player.Move.started += OnMove;
+        inputs.Player.Move.performed += OnMove;
+        inputs.Player.Move.canceled += OnMove;
+
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Disable()
     {
-        
+        inputs.Disable();
+        inputs.Player.Move.started -= OnMove;
+        inputs.Player.Move.performed -= OnMove;
+        inputs.Player.Move.canceled -= OnMove;
+
     }
+
+
+    void Start()
+    {
+
+    }
+
+    void FixedUpdate()
+
+    {
+
+        transform.position += (Vector3)moveInput * moveSpeed * Time.deltaTime;
+
+
+    }
+    private void OnMove(InputAction.CallbackContext context)
+    {
+        Vector2 inputMove = context.ReadValue<Vector2>();
+        moveInput = new Vector3(inputMove.x, 0, inputMove.y);
+    }
+
 }
+

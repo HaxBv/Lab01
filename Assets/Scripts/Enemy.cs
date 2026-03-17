@@ -9,7 +9,10 @@ public class Enemy : MonoBehaviour
 
     public Transform Player;
 
-    bool PlayerDetected = false;
+    public bool PlayerInRange = false;
+
+    public float speed;
+
 
     private void Awake()
     {
@@ -42,7 +45,6 @@ public class Enemy : MonoBehaviour
 ;
     }
 
-
     private void OnDestroy()
     {
         spawner.currentEnemiesOnScreen--;
@@ -52,22 +54,51 @@ public class Enemy : MonoBehaviour
     {
         if(other.CompareTag("Player"))
         {
-            PlayerDetected = true;
+            PlayerInRange = true;
+
+
+            
 
             Player = other.gameObject.transform;
 
         }
-    }
 
+        if (other.CompareTag("Spawner"))
+        {
+
+            Player = other.gameObject.transform;
+        }
+    }
+    
     private void OnTriggerExit(Collider other)
     {
 
         if (other.CompareTag("Player"))
         {
-            PlayerDetected = false;
+            PlayerInRange = false;
+           
+        }
+        if(other.CompareTag("Spawner"))
+        {
+
             Player = null;
         }
+
     }
+    /*
+    private void FixedUpdate()
+    {
+        if (spawner.PlayerDetected == true && PlayerInRange == false)
+        {
+
+
+            float directionX = Mathf.Sign(Player.transform.position.x - transform.position.x);
+            float directionZ = Mathf.Sign(Player.transform.position.z - transform.position.z);
+
+            Vector2 movimiento = new Vector3(directionX, 0, directionZ);
+            transform.position += (Vector3)movimiento * speed * Time.deltaTime;
+        }
+    }*/
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
@@ -75,7 +106,7 @@ public class Enemy : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, Range);
 
 
-        if(PlayerDetected)
+        if(PlayerInRange)
         {
             Gizmos.color = Color.green;
 
