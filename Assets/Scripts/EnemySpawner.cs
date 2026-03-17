@@ -45,6 +45,7 @@ public class EnemySpawner : MonoBehaviour
                 obj.transform.position = finalPositon;
 
                 currentTimer = 0f;
+                Debug.Log("EnemyCreate");
 
 
             }
