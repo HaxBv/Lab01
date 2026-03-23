@@ -63,11 +63,6 @@ public class Enemy : MonoBehaviour
 
         }
 
-        if (other.CompareTag("Spawner"))
-        {
-
-            Player = other.gameObject.transform;
-        }
     }
     
     private void OnTriggerExit(Collider other)
@@ -76,29 +71,29 @@ public class Enemy : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             PlayerInRange = false;
-           
-        }
-        if(other.CompareTag("Spawner"))
-        {
 
-            Player = null;
+            Player = other.gameObject.transform;
+
         }
 
     }
-    /*
+
+
     private void FixedUpdate()
     {
-        if (spawner.PlayerDetected == true && PlayerInRange == false)
+        if(spawner.PlayerDetected && !PlayerInRange)
         {
 
+            Vector3 direccion = Player.position - transform.position;
 
-            float directionX = Mathf.Sign(Player.transform.position.x - transform.position.x);
-            float directionZ = Mathf.Sign(Player.transform.position.z - transform.position.z);
+            direccion.y = 0f;
 
-            Vector2 movimiento = new Vector3(directionX, 0, directionZ);
-            transform.position += (Vector3)movimiento * speed * Time.deltaTime;
+            direccion.Normalize();
+
+            transform.position += direccion * speed * Time.deltaTime;
         }
-    }*/
+        
+    }
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
@@ -108,11 +103,13 @@ public class Enemy : MonoBehaviour
 
         if(PlayerInRange)
         {
+
             Gizmos.color = Color.green;
 
             Gizmos.DrawLine(transform.position, Player.position);
+
         }
-           
+
     }
 
     

@@ -14,10 +14,13 @@ public class EnemySpawner : MonoBehaviour
     public int currentEnemiesOnScreen;
 
 
+    public Transform PlayerReference;
+
     public GameObject EnemyReference;
     void Start()
     {
         GetComponent<SphereCollider>().radius=Range;
+        
     }
 
     void Update()
@@ -54,6 +57,7 @@ public class EnemySpawner : MonoBehaviour
         GameObject obj = Instantiate(EnemyReference);
 
 
+
         Vector3 origin = transform.position;
         Vector3 dir = new Vector3(Random.Range(-1f, 1f), 0, Random.Range(-1f, 1f)).normalized;
 
@@ -61,7 +65,12 @@ public class EnemySpawner : MonoBehaviour
 
         obj.transform.position = finalPositon;
 
-        obj.GetComponent<Enemy>().Set(this);
+
+        Enemy enemy = obj.GetComponent<Enemy>();
+
+
+        enemy.spawner = this;
+        enemy.Player = PlayerReference;
 
 
     }
