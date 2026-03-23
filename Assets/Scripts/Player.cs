@@ -13,8 +13,6 @@ public class Player : MonoBehaviour
 
     public Rigidbody rb;
 
-    public int KillsPerClick;
-
  
     private void Awake()
     {
@@ -67,20 +65,15 @@ public class Player : MonoBehaviour
     {
 
 
-        for (int i = 0; i < KillsPerClick; i++)
-        {
-
-            Enemy enemy = FindFirstObjectByType<Enemy>();
+        
+        Enemy enemy = FindFirstObjectByType<Enemy>();
 
 
-            if (enemy != null)
-                Destroy(enemy.gameObject);
-
-        }
+        if (enemy != null)
+            Destroy(enemy.gameObject);
 
 
-
-
+        
     }
 
 }
